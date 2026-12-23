@@ -32,7 +32,7 @@ An LSPDFR plugin by **Zan** that keeps your stops and arrests from feeling too s
 
 * **Policing Redefined** — Unlocks the full experience: arrested, front-cuffed, stopped, resisting, backup officer, and search item (ped/vehicle) detection, plus automatic surrender handoff when pursuits end.
 
-* **NPCAI 4.0** — Uses `NPCAI_Callouts_API.dll` (and optional `NPCAI_World_API.dll`) for in-character escape/recapture stories, spoken lines, voice-phrase triggers, and witness world events. *Do not ship `NPCAI_Callouts_API.dll` with Flight Risk—NPCAI installs the shared copy.*
+* **NPCAI 4.0 (Full Integration)** — Uses `NPCAI_Callouts_API.dll` (and optional `NPCAI_World_API.dll`) for in-character escape/recapture stories, spoken lines, voice-phrase triggers (including unstopped peds you speak to directly and pat-down/search keywords), and witness world events. *Do not ship `NPCAI_Callouts_API.dll` with Flight Risk—NPCAI installs the shared copy.*
 
 ## Optional Compatibility
 
@@ -46,6 +46,7 @@ An LSPDFR plugin by **Zan** that keeps your stops and arrests from feeling too s
 
    ```
    Grand Theft Auto V\Plugins\LSPDFR\
+   
    
    
    ```
@@ -139,9 +140,9 @@ An LSPDFR plugin by **Zan** that keeps your stops and arrests from feeling too s
 
 * Expanded **Uncuffed Escapes** with independent `OnFootEnabled` / `VehicleEnabled` toggles, contact vs. step-back timing, varied traffic stop flee stages, repeat attempt cooldowns, and per-trigger toggles (`TriggerOnStolenOrBolo` scoped explicitly to vehicles).
 
-* Fixed an issue where traffic-stop drivers assigned `OnStepOutOrArrest` could still flee on step-back.
+* Refined uncuffed flee timing splits to **25% Contact/ID | 50% Step-Out | 25% Arrest** (vehicles) and **35% Contact/ID | 65% Arrest** (on-foot), and fixed drivers assigned later stages fleeing early on step-back.
 
-* Upgraded **NPCAI 4.0** integration with spoken lines, voice-phrase triggers, and `NPCAI_World_API` witness events; matched flee context phrasing to the actual trigger moment and fixed leftover `[YourCallouts]` log tags.
+* **Full NPCAI 4.0 Integration** — Added spoken lines, voice-phrase triggers (ID, step-out, arrest, pat-down/search keywords), unstopped-ped voice-triggered fleeing (scoped strictly to the ped you're speaking to), `NPCAI_World_API` witness events, accurate flee-moment phrasing, and fixed leftover `[YourCallouts]` log tags.
 
 * Reorganized the `F12` menu into single-screen submenus (**Cuffed** → On-Foot / Cruiser, **Uncuffed** → On-Foot / Traffic Stops / Triggers, simplified **Risk Modifiers**, **NPCAI Integration**, and **Radar & System**), removing technical `CDF`/`PR` jargon from player-facing labels.
 
